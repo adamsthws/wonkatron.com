@@ -4,7 +4,7 @@ import tsParser from '@typescript-eslint/parser';
 import css from '@eslint/css';
 
 export default [
-  js.configs.recommended,
+  { ...js.configs.recommended, files: ['**/*.{js,mjs,cjs,ts,astro}'] },
   ...eslintPluginAstro.configs.recommended,
   {
     files: ['**/*.astro'],

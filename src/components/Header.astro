@@ -1,0 +1,179 @@
+---
+import logoSvg from '../assets/logo.svg?raw';
+const { pathname } = Astro.url;
+---
+
+<style>
+  .logo-text {
+    font-family: 'Gaegu', sans-serif;
+    font-weight: 700;
+  }
+
+  .bd-navbar {
+    padding: 0.75rem 0;
+    background-image: linear-gradient(rgba(98, 22, 221, 1), rgba(98, 22, 221, 0.95));
+    box-shadow:
+      0 0.5rem 1rem rgba(0, 0, 0, 0.15),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .bd-navbar .navbar-brand {
+    color: white;
+  }
+
+  .bd-navbar .navbar-brand .logo-icon {
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .bd-navbar .navbar-brand:hover .logo-icon {
+    transform: rotate(-5deg) scale(1.1);
+  }
+
+  .bd-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    padding-right: 0.25rem;
+    padding-left: 0.25rem;
+  }
+
+  .bd-navbar .nav-link:hover,
+  .bd-navbar .nav-link:focus {
+    color: white;
+  }
+
+  .bd-navbar .nav-link.active {
+    font-weight: 600;
+    color: white;
+  }
+
+  .bd-navbar .nav-link::after {
+    content: attr(data-text);
+    font-weight: 600;
+    height: 0;
+    display: block;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .bd-navbar .navbar-toggler {
+    padding: 0;
+    border: 0;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .bd-navbar .navbar-toggler:focus {
+    box-shadow: none;
+  }
+
+  .bd-navbar .offcanvas-lg {
+    background-color: rgb(98, 22, 221);
+    border-left: 0;
+  }
+
+  .bi {
+    fill: currentColor;
+  }
+
+  .bd-gutter {
+    --bs-gutter-x: 3rem;
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+  }
+</style>
+
+<header class="navbar navbar-expand-lg sticky-top bd-navbar">
+  <nav class="container-xxl bd-gutter flex-wrap flex-lg-nowrap" aria-label="Main navigation">
+    <a class="navbar-brand p-0 me-2 logo-text d-flex align-items-center gap-2" href="/">
+      <div
+        class="bi me-1 logo-icon"
+        style="width: 40px; height: 32px; display: flex; align-items: center; justify-content: center;"
+        set:html={logoSvg}
+        role="img"
+        aria-label="Logo depicting a robot head with a wonky antenna"
+      />
+      Wonkatron
+    </a>
+
+    <button
+      class="navbar-toggler d-flex d-lg-none order-3 p-2"
+      type="button"
+      data-bs-toggle="offcanvas"
+      data-bs-target="#bdNavbar"
+      aria-controls="bdNavbar"
+      aria-label="Toggle navigation"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        fill="white"
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+      >
+        <path
+          d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"
+        ></path>
+      </svg>
+    </button>
+
+    <div
+      class="offcanvas-lg offcanvas-end flex-grow-1"
+      tabindex="-1"
+      id="bdNavbar"
+      aria-labelledby="bdNavbarOffcanvasLabel"
+    >
+      <div class="offcanvas-header px-4 pb-0">
+        <h5
+          class="offcanvas-title text-white logo-text d-flex align-items-center gap-2"
+          id="bdNavbarOffcanvasLabel"
+        >
+          <div
+            class="bi me-1"
+            style="width: 40px; height: 32px; display: flex; align-items: center; justify-content: center;"
+            set:html={logoSvg}
+            role="img"
+            aria-hidden="true"
+          />
+          Wonkatron
+        </h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+          data-bs-target="#bdNavbar"></button>
+      </div>
+
+      <div class="offcanvas-body p-4 pt-0 p-lg-0">
+        <hr class="d-lg-none text-white-50" />
+        <ul class="navbar-nav flex-row flex-wrap ms-auto">
+          <li class="nav-item col-6 col-lg-auto">
+            <a
+              href="/"
+              data-text="Home"
+              class={`nav-link py-2 px-0 px-lg-2${pathname === '/' ? ' active' : ''}`}
+              aria-current={pathname === '/' ? 'page' : undefined}>Home</a
+            >
+          </li>
+          <li class="nav-item col-6 col-lg-auto">
+            <a
+              href="/creations"
+              data-text="Creations"
+              class={`nav-link py-2 px-0 px-lg-2${pathname.startsWith('/creations') ? ' active' : ''}`}
+              aria-current={pathname.startsWith('/creations') ? 'page' : undefined}>Creations</a
+            >
+          </li>
+          <li class="nav-item col-6 col-lg-auto">
+            <a
+              href="/about"
+              data-text="About"
+              class={`nav-link py-2 px-0 px-lg-2${pathname.startsWith('/about') ? ' active' : ''}`}
+              aria-current={pathname.startsWith('/about') ? 'page' : undefined}>About</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

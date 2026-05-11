@@ -1,10 +1,31 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import logoCircle from '../assets/logo.svg';
 ---
 
-<Layout title="wonkatron.com">
-  <div class="container py-5">
-    <h1 class="display-1 fw-bold">Wonkatron</h1>
-    <p class="lead text-muted">Something is coming.</p>
+<style>
+  .hero-subtitle {
+    font-family: 'Gaegu', sans-serif;
+    font-weight: 700;
+  }
+  .hero-logo {
+    display: block;
+    margin: 3rem auto 1rem;
+  }
+</style>
+
+<Layout title="Wonkatron">
+  <div class="px-4 mb-7 text-center">
+    <img src={logoCircle.src} alt="Wonkatron logo" width="180" height="180" class="hero-logo" />
+    <h1 class="display-4 fw-bold text-body-emphasis">What's a Wonkatron?</h1>
+    <div class="col-lg-6 mx-auto">
+      <p class="lead mb-4 hero-subtitle">
+        Creator of visually striking electronica to tantalise your eye-holes!
+      </p>
+      <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-5">
+        <a href="/creations" class="btn btn-bd-primary bd-btn-lg me-sm-3">Behold The Creations</a>
+        <a href="/about" class="btn btn-bd-outline bd-btn-lg">About</a>
+      </div>
+    </div>
   </div>
 </Layout>

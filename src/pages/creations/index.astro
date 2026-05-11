@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FeatureCard from '../../components/FeatureCard.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+import peteSvgUrl from './pete.svg?url';
+import floatySvgUrl from './floaty.svg?url';
+import photo1 from './pete.webp';
+import photo2 from './floaty.webp';
+---
+
+<Layout title="Wonkatron | Creations">
+  <FeatureCard image={photo1} imageAlt="Pete The Mechanical Disco Pigeon">
+    <img src={peteSvgUrl} alt="" aria-hidden="true" style="height: 5rem;" class="mb-2" />
+    <h2 class="display-5 fw-bold mb-3">Pete The Pigeon</h2>
+    <p class="lead">
+      A marvel of animatronic engineering and exquisite sillyness, Pete the mechanical disco pigeon
+      hits the dancefloor with hydraulic precision and a mirror-ball soul.
+    </p>
+    <small class="text-muted">Special Features: Smoking, Rotating, Dazzling!</small>
+    <SocialLinks
+      youtube="https://www.youtube.com/watch?v=tholgWmzpno"
+      facebook="https://www.facebook.com/PeteThePigeon"
+      class="mt-4"
+    />
+  </FeatureCard>
+
+  <FeatureCard image={photo2} imageAlt="Floaty McFloatface" reversed>
+    <img src={floatySvgUrl} alt="" aria-hidden="true" style="height: 5rem;" class="mb-2" />
+    <h2 class="display-5 fw-bold mb-3">Floaty McFloatface</h2>
+    <p class="lead">
+      Defying both gravity and common sense, Floaty drifts serenely above the clouds with an air of
+      dignified indifference.
+    </p>
+    <small class="text-muted">Special Features: Electromagnetic Levitation!</small>
+  </FeatureCard>
+</Layout>

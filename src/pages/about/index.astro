@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import heroPhoto from './adam-talk.webp';
+---
+
+<style>
+  .hero-img {
+    border-radius: 1rem;
+    border: 0px solid rgb(255, 255, 255);
+    object-fit: cover;
+    width: 90%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    display: block;
+    box-shadow: 0 0 3rem rgba(255, 255, 255);
+  }
+
+  .about-link {
+    color: rgb(180, 120, 255);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(98, 22, 221, 0.6);
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .about-link:hover {
+    color: white;
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+</style>
+
+<Layout title="Wonkatron | About">
+  <section class="py-5">
+    <div class="container px-4">
+      <div class="row justify-content-center">
+        <div class="col-12">
+          <Image
+            src={heroPhoto}
+            alt="Adam Matthews presenting a talk on Pete The Mechanical Disco Pigeon at the Manchester Tech Conference"
+            class="hero-img"
+            width={1200}
+            height={675}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-4 pb-5">
+    <div class="container px-4">
+      <div class="row justify-content-center">
+        <div class="col-12">
+          <p
+            class="text-uppercase text-muted small fw-semibold mb-2"
+            style="letter-spacing: 0.2em;"
+          >
+            The Mad Creator
+          </p>
+          <h2 class="display-5 fw-bold mb-4">Adam Matthews</h2>
+          <p class="lead mb-4">
+            Wonkatron represents the place where perfectly reasonable ideas take a hard left and
+            turn into rotating, levetating contraptions that really ought not to smoke (but
+            absolutely do!)
+          </p>
+          <p class="text-body-secondary mb-4">
+            Each creation begins life as a daft thought scribbled somewhere inadvisable and ends as
+            something that defies both good sense and occasionally the laws of physics. Pete The
+            Mechanical Disco Pigeon did not need to exist. Neither did Floaty McFloatface. And yet,
+            here we are.
+          </p>
+          <p class="text-body-secondary mb-5">
+            For the Adam that drinks coffee responsibly and says things like “have you tried turning
+            it off and on again,” head over to… <a
+              href="https://admatthews.co.uk"
+              class="about-link"
+              target="_blank"
+              rel="noopener noreferrer">admatthews.co.uk</a
+            >.
+          </p>
+          <a href="/creations" class="btn btn-bd-primary bd-btn-lg me-sm-3">Behold The Creations</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
