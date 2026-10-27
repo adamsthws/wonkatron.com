@@ -6,6 +6,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "lint": "npm run lint:code && npm run lint:format && npm run lint:types && npm run lint:shell",
+    "lint:code": "eslint .",
+    "lint:format": "prettier --check .",
+    "lint:types": "astro check",
+    "lint:shell": "shellcheck scripts/*.sh .devcontainer/*.sh .husky/pre-commit .husky/commit-msg .husky/pre-push",
+    "format": "prettier --write .",
     "leak-scan": "scripts/leak-scan.sh history",
     "install-tools": "scripts/install-tools.sh",
     "prepare": "husky"
@@ -15,15 +21,17 @@
     "bootstrap": "^5.3.0"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@eslint/css": "^1.0.0",
     "@eslint/js": "^10.0.0",
     "@typescript-eslint/parser": "^8.0.0",
-    "eslint": "^10.0.0",
+    "eslint": "^10.13.0",
     "eslint-plugin-astro": "^1.0.0",
     "husky": "^9.0.0",
     "lint-staged": "^17.0.0",
     "prettier": "^3.0.0",
     "prettier-plugin-astro": "^0.14.0",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.0.0"
   },
   "lint-staged": {
@@ -35,7 +43,7 @@
       "prettier --write",
       "eslint --fix"
     ],
-    "*.{json,html,md,mdx}": [
+    "*.{json,html,md,mdx,yml,yaml}": [
       "prettier --write"
     ],
     "*.sh": [

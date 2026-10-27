@@ -2,8 +2,11 @@ import js from '@eslint/js';
 import eslintPluginAstro from 'eslint-plugin-astro';
 import tsParser from '@typescript-eslint/parser';
 import css from '@eslint/css';
+import { includeIgnoreFile } from 'eslint/config';
+import path from 'node:path';
 
 export default [
+  includeIgnoreFile(path.join(import.meta.dirname, '.gitignore')),
   { ...js.configs.recommended, files: ['**/*.{js,mjs,cjs,ts,astro}'] },
   ...eslintPluginAstro.configs.recommended,
   {
@@ -23,8 +26,5 @@ export default [
       'css/no-duplicate-imports': 'error',
       'css/no-invalid-properties': 'error',
     },
-  },
-  {
-    ignores: ['dist/', '.astro/'],
   },
 ];
