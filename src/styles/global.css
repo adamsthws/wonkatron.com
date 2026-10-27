@@ -6,6 +6,10 @@
   font-display: block;
 }
 
+img {
+  color: transparent;
+}
+
 main .container {
   max-width: 960px;
 }

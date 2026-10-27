@@ -31,5 +31,16 @@ const { title, description = 'wonkatron.com' } = Astro.props;
     <script>
       import 'bootstrap/dist/js/bootstrap.bundle.min.js';
     </script>
+    <script>
+      document.querySelectorAll('img').forEach((img) => {
+        if (img.complete && img.naturalWidth === 0) {
+          img.style.color = '';
+        } else {
+          img.addEventListener('error', () => {
+            img.style.color = '';
+          });
+        }
+      });
+    </script>
   </body>
 </html>
