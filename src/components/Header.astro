@@ -146,8 +146,8 @@ const { pathname } = Astro.url;
 
       <div class="offcanvas-body p-4 pt-0 p-lg-0">
         <hr class="d-lg-none text-white-50" />
-        <ul class="navbar-nav flex-row flex-wrap ms-auto">
-          <li class="nav-item col-6 col-lg-auto">
+        <ul class="navbar-nav flex-column flex-lg-row ms-auto">
+          <li class="nav-item col-lg-auto">
             <a
               href="/"
               data-text="Home"
@@ -157,7 +157,7 @@ const { pathname } = Astro.url;
               Home
             </a>
           </li>
-          <li class="nav-item col-6 col-lg-auto">
+          <li class="nav-item col-lg-auto">
             <a
               href="/creations"
               data-text="Creations"
@@ -167,7 +167,7 @@ const { pathname } = Astro.url;
               Creations
             </a>
           </li>
-          <li class="nav-item col-6 col-lg-auto">
+          <li class="nav-item col-lg-auto">
             <a
               href="/about"
               data-text="About"
