@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./.dev.vars*)",
+      "Read(./.gitleaks.local.toml)",
+      "Read(./.devcontainer/data/**)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Edit(./.dev.vars*)",
+      "Edit(./.gitleaks.local.toml)",
+      "Bash(cat .env*)",
+      "Bash(cat .dev.vars*)",
+      "Bash(cat .gitleaks.local.toml)"
+    ]
+  }
+}
