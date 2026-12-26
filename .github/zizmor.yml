@@ -1,0 +1,6 @@
+# zizmor (npm run lint:workflows).
+rules:
+  # Releases settle for 3 days, not zizmor's 7 (.github/dependabot.yml).
+  dependabot-cooldown:
+    config:
+      days: 3

@@ -6,11 +6,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "lint": "npm run lint:code && npm run lint:format && npm run lint:types && npm run lint:shell",
+    "lint": "npm run lint:code && npm run lint:format && npm run lint:types && npm run lint:shell && npm run lint:workflows",
     "lint:code": "eslint .",
     "lint:format": "prettier --check .",
     "lint:types": "astro check",
     "lint:shell": "shellcheck scripts/*.sh .devcontainer/*.sh .husky/pre-commit .husky/commit-msg .husky/pre-push",
+    "lint:workflows": ".tools/bin/actionlint && .tools/bin/zizmor .github",
     "format": "prettier --write .",
     "leak-scan": "scripts/leak-scan.sh history",
     "install-tools": "scripts/install-tools.sh",
@@ -48,6 +49,13 @@
     ],
     "*.sh": [
       "shellcheck"
+    ],
+    ".github/workflows/*.{yml,yaml}": [
+      ".tools/bin/actionlint",
+      ".tools/bin/zizmor"
+    ],
+    ".github/dependabot.yml": [
+      ".tools/bin/zizmor"
     ]
   }
 }

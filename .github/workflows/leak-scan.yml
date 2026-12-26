@@ -1,0 +1,27 @@
+# The leak scan (scripts/leak-scan.sh) over every commit on every branch: what the
+# hooks catch locally, for a commit made with --no-verify or on a computer without
+# them. Uses the repo's rules only; personal values stay in .gitleaks.local.toml.
+name: Leak scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks
+        run: scripts/install-tools.sh
+      - name: Scan history
+        run: scripts/leak-scan.sh history

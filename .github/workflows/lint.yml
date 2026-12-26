@@ -1,0 +1,36 @@
+# The linters and a build, as the pre-commit hook runs them on what a commit changes:
+# for a commit made with --no-verify, or on a computer without the hooks.
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      HUSKY: 0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Install actionlint and zizmor
+        run: scripts/install-tools.sh
+      - name: Lint
+        env:
+          GH_TOKEN: ${{ github.token }} # zizmor's online audits
+        run: npm run lint
+      - name: Build
+        run: npm run build

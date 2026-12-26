@@ -1,0 +1,44 @@
+# Weekly updates, once a release has been out 3 days (cooldown): time for a broken
+# one to be pulled or fixed first. Security updates are not held back.
+# gitleaks, actionlint and zizmor are pinned in scripts/install-tools.sh, by hand.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: Deps
+
+  # The actions the workflows use, pinned to a commit with its version beside it.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: Workflows
+
+  - package-ecosystem: devcontainers
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    groups:
+      devcontainer:
+        patterns: ['*']
+    commit-message:
+      prefix: Devcontainer
