@@ -1,6 +1,8 @@
 # Weekly updates, once a release has been out 3 days (cooldown): time for a broken
 # one to be pulled or fixed first. Security updates are not held back.
-# gitleaks, actionlint, zizmor and OpenTofu are pinned in scripts/install-tools.sh, by hand.
+# The merge-updates workflow merges npm and devcontainer minor and patch updates 3 days
+# later; a major version comes on its own, for a person, as do the rest.
+# The tools-update workflow moves gitleaks, actionlint, zizmor and OpenTofu.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -50,6 +52,6 @@ updates:
       default-days: 3
     groups:
       devcontainer:
-        patterns: ['*']
+        update-types: [minor, patch]
     commit-message:
       prefix: Devcontainer

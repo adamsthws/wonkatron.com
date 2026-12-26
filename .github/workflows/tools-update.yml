@@ -1,0 +1,70 @@
+# A pull request moving the tools pinned in scripts/install-tools.sh, which Dependabot
+# does not cover, to their newest settled releases (scripts/update-tools.mjs). Weekly.
+# The merge-updates workflow merges minor and patch versions; a major version comes in a
+# pull request of its own, for a person.
+name: Tools update
+
+on:
+  schedule:
+    - cron: '0 5 * * 1' # Mondays, 05:00 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: tools-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the branch
+      pull-requests: write # open the pull request
+      actions: write # start its checks
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Open the pull requests
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          start=$(git rev-parse HEAD)
+          for kind in minor major; do
+            git checkout -q "$start"
+            changes=$(node scripts/update-tools.mjs "$kind")
+            if [ -z "$changes" ]; then
+              echo "No $kind updates."
+              continue
+            fi
+            echo "$changes"
+            # Named for the versions, so a set turned down is not offered again.
+            branch="tools-update/$kind-$(git hash-object scripts/install-tools.sh | cut -c1-12)"
+            if [ -n "$(gh pr list --state all --head "$branch" --json number --jq '.[].number')" ]; then
+              echo "$branch has had its pull request."
+              git checkout -q -- scripts/install-tools.sh
+              continue
+            fi
+            git switch -q -c "$branch"
+            title="Tools: newest settled $kind releases"
+            git commit -q -m "$title" -m "$changes" scripts/install-tools.sh
+            git push -q --force origin "$branch"
+            # The one this replaces, if it is still open.
+            gh pr list --state open --author app/github-actions --json number,headRefName \
+              --jq ".[] | select(.headRefName | startswith(\"tools-update/$kind-\")) | .number" |
+              while read -r number; do
+                gh pr close "$number" --comment "Replaced by newer releases." --delete-branch
+              done
+            gh pr create --base main --head "$branch" --title "$title" --body "$changes"
+            # A pull request opened with a workflow's own token starts no workflow.
+            gh workflow run lint.yml --ref "$branch"
+            gh workflow run leak-scan.yml --ref "$branch"
+          done

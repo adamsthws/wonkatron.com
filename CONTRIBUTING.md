@@ -54,9 +54,13 @@ The history should read as a list of features and fixes, each whole.
 - **Workflows pin each action to a commit**, with its version beside it.
   Dependabot moves them, the npm packages, the OpenTofu provider and the
   devcontainer features, 3 days after each release.
+- **Minor and patch updates merge themselves**, and deploy, 3 days after their
+  last change with their checks passed (`scripts/merge-updates.mjs`). Label one `hold` to stop it.
+  Major versions, the OpenTofu provider and the workflows' actions wait for a person.
 - **gitleaks, actionlint, zizmor and OpenTofu are pinned in
-  `scripts/install-tools.sh`** with their checksums, and are updated there by hand.
-  The hooks and CI use the same copies.
+  `scripts/install-tools.sh`** with their checksums. The tools-update workflow opens a
+  pull request when one has a new release, and OpenTofu's must be signed with its key
+  (`scripts/opentofu.asc`). The hooks and CI use the same copies.
 - **CI stays fast**: Linux runners only.
 - **A push to `main` deploys**: the deploy workflow runs the checks, then OpenTofu,
   then Wrangler ([infra/README.md](infra/README.md)).

@@ -93,8 +93,9 @@ const RULESETS = [
     ],
   },
 ];
-// Jobs' own token reads unless a workflow asks for more.
-const ACTIONS = { default_workflow_permissions: 'read', can_approve_pull_request_reviews: false };
+// Jobs' own token reads unless a workflow asks for more; the tool updates workflow
+// opens pull requests.
+const ACTIONS = { default_workflow_permissions: 'read', can_approve_pull_request_reviews: true };
 
 /** Whether `have` holds everything `want` says; what GitHub adds of its own is ignored. */
 export function covers(have, want) {
@@ -227,7 +228,7 @@ function githubSteps() {
     () => github('/automated-security-fixes', { method: 'PUT' })
   );
   want(
-    'GitHub Actions: read-only by default',
+    'GitHub Actions: read-only by default, may open pull requests',
     covers(github('/actions/permissions/workflow'), ACTIONS),
     () => github('/actions/permissions/workflow', { method: 'PUT', body: ACTIONS })
   );
