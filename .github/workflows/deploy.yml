@@ -1,0 +1,98 @@
+# On each push to main: the leak scan and lint, a build, then OpenTofu (infra/),
+# then the site with Wrangler (wrangler.jsonc). Secrets are in the production
+# environment, which only main can use (infra/README.md). The logs are public.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  leak-scan:
+    uses: ./.github/workflows/leak-scan.yml
+
+  lint:
+    uses: ./.github/workflows/lint.yml
+
+  # Built apart from the job that holds the Worker's token, so the packages that build
+  # the site never run beside it.
+  build:
+    needs: [leak-scan, lint]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist
+          if-no-files-found: error
+          retention-days: 1
+
+  infra:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install OpenTofu
+        run: scripts/install-tools.sh
+      - name: Apply
+        env:
+          TF_IN_AUTOMATION: 1
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_TOFU_TOKEN }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_STATE_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_STATE_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL_S3: ${{ secrets.R2_STATE_ENDPOINT }}
+        run: |
+          .tools/bin/tofu -chdir=infra init -input=false
+          # The log is public, and a plan shows rules added by hand: only its totals are printed.
+          .tools/bin/tofu -chdir=infra plan -no-color -input=false -out=tfplan > "$RUNNER_TEMP/plan"
+          grep -E '^(Plan:|No changes)' "$RUNNER_TEMP/plan" || true
+          .tools/bin/tofu -chdir=infra apply -input=false tfplan > /dev/null
+
+  site:
+    needs: [build, infra]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://wonkatron.com
+    env:
+      HUSKY: 0
+      WRANGLER_SEND_METRICS: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: dist
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WRANGLER_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --no-install wrangler deploy

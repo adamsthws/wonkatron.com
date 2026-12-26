@@ -4,10 +4,10 @@
 name: Leak scan
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
+  # On main, from the deploy workflow, before anything is deployed.
+  workflow_call:
 
 permissions:
   contents: read

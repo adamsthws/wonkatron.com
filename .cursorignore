@@ -1,6 +1,10 @@
 # Secrets and private values: never read by AI tools.
 .env
 .env.*
+!.env.example
 .dev.vars*
 .gitleaks.local.toml
 .devcontainer/data/
+*.tfstate
+*.tfstate.*
+*.tfvars

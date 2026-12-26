@@ -4,3 +4,9 @@ rules:
   dependabot-cooldown:
     config:
       days: 3
+  # GitHub's self-repository syntax (uses: $/...) is not yet known to actionlint,
+  # which refuses it. The deploy workflow calls the others only as whole jobs,
+  # which GitHub reads from the same commit, not from a checkout a step could
+  # have changed. Take it once actionlint accepts it.
+  self-repository:
+    disable: true

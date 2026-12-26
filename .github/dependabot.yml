@@ -1,6 +1,6 @@
 # Weekly updates, once a release has been out 3 days (cooldown): time for a broken
 # one to be pulled or fixed first. Security updates are not held back.
-# gitleaks, actionlint and zizmor are pinned in scripts/install-tools.sh, by hand.
+# gitleaks, actionlint, zizmor and OpenTofu are pinned in scripts/install-tools.sh, by hand.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -29,6 +29,17 @@ updates:
         patterns: ['*']
     commit-message:
       prefix: Workflows
+
+  # The Cloudflare provider in infra/, and its lockfile.
+  - package-ecosystem: opentofu
+    directory: /infra
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: Infra
 
   - package-ecosystem: devcontainers
     directory: /

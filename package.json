@@ -7,12 +7,15 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy",
-    "lint": "npm run lint:code && npm run lint:format && npm run lint:types && npm run lint:shell && npm run lint:workflows",
+    "lint": "npm run lint:code && npm run lint:format && npm run lint:types && npm run lint:shell && npm run lint:workflows && npm run lint:infra",
     "lint:code": "eslint .",
     "lint:format": "prettier --check .",
     "lint:types": "astro check",
     "lint:shell": "shellcheck scripts/*.sh .devcontainer/*.sh .husky/pre-commit .husky/commit-msg .husky/pre-push",
     "lint:workflows": ".tools/bin/actionlint && .tools/bin/zizmor .github",
+    "lint:infra": ".tools/bin/tofu fmt -check -recursive infra && .tools/bin/tofu -chdir=infra init -backend=false -input=false >/dev/null && .tools/bin/tofu -chdir=infra validate",
+    "test": "node --test scripts/*.test.mjs",
+    "setup": "node scripts/setup.mjs",
     "format": "prettier --write .",
     "leak-scan": "scripts/leak-scan.sh history",
     "install-tools": "scripts/install-tools.sh",
@@ -58,6 +61,9 @@
     ],
     ".github/dependabot.yml": [
       ".tools/bin/zizmor"
+    ],
+    "*.tf": [
+      ".tools/bin/tofu fmt"
     ]
   }
 }

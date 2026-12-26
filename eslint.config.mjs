@@ -10,6 +10,16 @@ export default [
   { ...js.configs.recommended, files: ['**/*.{js,mjs,cjs,ts,astro}'] },
   ...eslintPluginAstro.configs.recommended,
   {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: Object.fromEntries(
+        ['AbortSignal', 'Blob', 'FormData', 'Response', 'URL', 'console', 'fetch', 'process'].map(
+          (name) => [name, 'readonly']
+        )
+      ),
+    },
+  },
+  {
     files: ['**/*.astro'],
     languageOptions: {
       parserOptions: {

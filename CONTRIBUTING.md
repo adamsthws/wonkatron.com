@@ -10,16 +10,16 @@ The devcontainer does all of this. Elsewhere:
 
 ```sh
 npm install                # dependencies, and the Git hooks (husky)
-npm run install-tools      # pinned gitleaks, actionlint and zizmor, in .tools/bin/
+npm run install-tools      # pinned gitleaks, actionlint, zizmor and OpenTofu, in .tools/bin/
 ```
 
 ## Before a commit
 
-`npm run lint` and `npm run build`. The hooks run the rest:
+`npm run lint`, `npm test` and `npm run build`. The hooks run the rest:
 
 - **pre-commit**: the leak scan (`scripts/leak-scan.sh`) on what is staged, then
-  Prettier, ESLint and shellcheck on the staged files, and actionlint and zizmor on
-  any workflow.
+  Prettier, ESLint and shellcheck on the staged files, actionlint and zizmor on any
+  workflow, and `tofu fmt` on OpenTofu files.
 - **commit-msg**: the leak scan on the message.
 - **pre-push**: the leak scan on every commit the push sends.
 
@@ -52,12 +52,14 @@ The history should read as a list of features and fixes, each whole.
 
 - **The repository is `adamsthws/wonkatron.com`.**
 - **Workflows pin each action to a commit**, with its version beside it.
-  Dependabot moves them, and the npm packages and devcontainer features, 3 days
-  after each release.
-- **gitleaks, actionlint and zizmor are pinned in `scripts/install-tools.sh`** with
-  their checksums, and are updated there by hand. The hooks and CI use the same
-  copies.
+  Dependabot moves them, the npm packages, the OpenTofu provider and the
+  devcontainer features, 3 days after each release.
+- **gitleaks, actionlint, zizmor and OpenTofu are pinned in
+  `scripts/install-tools.sh`** with their checksums, and are updated there by hand.
+  The hooks and CI use the same copies.
 - **CI stays fast**: Linux runners only.
+- **A push to `main` deploys**: the deploy workflow runs the checks, then OpenTofu,
+  then Wrangler ([infra/README.md](infra/README.md)).
 
 ## Code
 

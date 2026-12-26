@@ -15,6 +15,14 @@ dist/
 .dev.vars*
 .wrangler/
 
+# OpenTofu: state lives in R2, never here (infra/README.md)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+
 # Pinned tools (scripts/install-tools.sh)
 .tools/
 
