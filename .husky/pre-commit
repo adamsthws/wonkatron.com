@@ -1,3 +1,4 @@
 #!/bin/sh
-
+# Secrets first (scripts/leak-scan.sh), then lint and format what is staged.
+scripts/leak-scan.sh staged || exit 1
 npx lint-staged

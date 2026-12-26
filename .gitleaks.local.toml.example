@@ -1,0 +1,10 @@
+# Copy to .gitleaks.local.toml (git-ignored) and list values of your own that
+# must never be committed: a home IP, the old tunnel's ID, internal hostnames.
+# The hooks use it in place of .gitleaks.toml, which it extends.
+[extend]
+path = ".gitleaks.toml"
+
+[[rules]]
+id = "personal-value"
+description = "A private value listed in .gitleaks.local.toml"
+regex = '''(?i)\b(?:203\.0\.113\.10|my-home-server\.lan)\b'''

@@ -1,0 +1,4 @@
+# Hooks and scripts run in Linux: LF even in a Windows checkout.
+* text=auto eol=lf
+*.woff2 binary
+*.webp binary

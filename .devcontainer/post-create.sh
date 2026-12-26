@@ -35,8 +35,9 @@ grep -q "^alias ll=" ~/.bashrc || echo "alias ll='ls -alhF'" >> ~/.bashrc
   grep -q "^alias ll=" ~/.zshrc || echo "alias ll='ls -alhF'" >> ~/.zshrc
 fi
 
-# Install npm dependencies
+# Install npm dependencies (also sets up the Git hooks) and the pinned leak scan and workflow linters
 npm install
+scripts/install-tools.sh
 
 # Git configuration
 grep -q 'gitconfig_local' ~/.gitconfig 2>/dev/null || git config --global include.path /home/node/.gitconfig_local

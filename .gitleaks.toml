@@ -1,0 +1,11 @@
+# gitleaks (scripts/leak-scan.sh): its default rules, plus what this repo's
+# Cloudflare setup could leak. Your own private values go in .gitleaks.local.toml
+# (git-ignored; see .gitleaks.local.toml.example).
+[extend]
+useDefault = true
+
+[[rules]]
+id = "cloudflare-tunnel-token"
+description = "Cloudflare Tunnel token (base64 JSON with account, tunnel and secret)"
+regex = '''\beyJhIjoi[A-Za-z0-9+/_-]{60,}={0,2}'''
+keywords = ["eyjhijoi"]

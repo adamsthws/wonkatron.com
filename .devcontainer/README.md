@@ -58,7 +58,8 @@ Creates the local bind-mount directories and a stub credentials file so Docker d
 - Fixes ownership of `/command-history` and `/claude-data`
 - Configures persistent shell history for both bash and zsh (writes immediately on each command, survives dirty exits)
 - Adds `ll` alias (`ls -alhF`)
-- Runs `npm install`
+- Runs `npm install`, which also sets up the Git hooks (husky)
+- Runs `scripts/install-tools.sh`: the pinned gitleaks, actionlint and zizmor, in `.tools/bin/`
 - Wires up the imported `.gitconfig_local` and sets the SSH signing key from the forwarded agent
 
 ## Prerequisites (host machine)

@@ -6,6 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "leak-scan": "scripts/leak-scan.sh history",
+    "install-tools": "scripts/install-tools.sh",
     "prepare": "husky"
   },
   "dependencies": {

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Scans every commit a push sends, as a last check before it is public (scripts/leak-scan.sh).
+exec scripts/leak-scan.sh push

@@ -7,10 +7,19 @@ dist/
 # Astro cache
 .astro/
 
-# Environment variables
+# Environment variables and local secrets
 .env
 .env.*
 !.env.example
+# Wrangler's local secrets and state
+.dev.vars*
+.wrangler/
+
+# Pinned tools (scripts/install-tools.sh)
+.tools/
+
+# Your own private values for the leak scan (scripts/leak-scan.sh)
+.gitleaks.local.toml
 
 # Logs
 *.log
