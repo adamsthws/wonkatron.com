@@ -43,9 +43,20 @@ export const TOKENS = {
     s3: true,
     bucket: ['Workers R2 Storage Bucket Item Write'],
   },
+  drift: {
+    environment: 'drift',
+    secret: 'CLOUDFLARE_DRIFT_TOKEN',
+    zone: ['Zone Read', 'Zone Settings Read', 'Dynamic URL Redirects Read'],
+    account: ['Workers Metadata Read-Only'],
+  },
+  'drift-state': {
+    environment: 'drift',
+    s3: true,
+    bucket: ['Workers R2 Storage Bucket Item Read'],
+  },
 };
 const S3_SECRETS = ['R2_STATE_ACCESS_KEY_ID', 'R2_STATE_SECRET_ACCESS_KEY'];
-const ENVIRONMENTS = ['production'];
+const ENVIRONMENTS = ['production', 'drift'];
 
 const MAIN = { ref_name: { include: ['~DEFAULT_BRANCH'], exclude: [] } };
 const GITHUB_ACTIONS = 15368; // only GitHub Actions' own runs can pass a required check

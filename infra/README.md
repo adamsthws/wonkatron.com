@@ -19,6 +19,12 @@ the leak scan and lint, a build, then `tofu apply`, then `wrangler deploy`. The 
 public, so it shows only the plan's totals: run a plan locally to see more. The repository
 is public too, so nothing private goes in `infra/`.
 
+The [drift workflow](../.github/workflows/drift.yml) checks daily, with tokens that only
+read, that what is live is still what `main` says: the redirect and zone settings, the
+Worker's domains and addresses, and the headers and redirects the site is served with. It
+fails on a difference and changes nothing. Undo a change made by hand by running the deploy
+workflow, or keep it by writing it here.
+
 ## State
 
 OpenTofu's state is in the private R2 bucket `wonkatron-tofu-state`, never in the

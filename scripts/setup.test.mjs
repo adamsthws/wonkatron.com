@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { comparable, covers, isCurrent, policies, s3Secret, TOKENS } from './setup.mjs';
 
-test('setup: tokens get the zone and the state bucket alone', () => {
+test('setup: tokens get the zone and the state bucket alone, and drift only reads', () => {
   const names = Object.values(TOKENS).flatMap((spec) => [
     spec.zone,
     spec.account,
@@ -26,11 +26,16 @@ test('setup: tokens get the zone and the state bucket alone', () => {
   for (const spec of Object.values(TOKENS)) {
     assert.ok((spec.account ?? []).every((name) => / Read(-Only)?$/.test(name)));
   }
-  assert.deepEqual(policies(TOKENS.state, where)[0].resources, {
+  assert.deepEqual(policies(TOKENS['drift-state'], where)[0].resources, {
     'com.cloudflare.edge.r2.bucket.acc_default_wonkatron-tofu-state': '*',
   });
   assert.deepEqual(policies(TOKENS.tofu, where).length, 1);
   assert.throws(() => policies(TOKENS.tofu, { ...where, groups: [] }), /no permission/);
+  for (const spec of Object.values(TOKENS).filter((each) => each.environment === 'drift')) {
+    for (const name of [spec.zone, spec.account, spec.bucket].flat().filter(Boolean)) {
+      assert.match(name, / Read(-Only)?$/);
+    }
+  }
   const list = policies(TOKENS.wrangler, where);
   assert.equal(comparable(list), comparable(list.toReversed()));
   assert.notEqual(comparable(list), comparable(policies(TOKENS.tofu, where)));

@@ -1,0 +1,60 @@
+# Whether what is live is still what main says: infra/ by an OpenTofu plan, the
+# rest by scripts/check-live.mjs. Daily, with tokens that only read. It fails on any
+# difference, and changes nothing: put it right by a deploy, or by a change to the code.
+name: Drift
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # daily, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Apart from the deploy workflow's group, where a waiting check would replace a waiting
+# deploy. One that meets a deploy under way can report drift: run it again.
+concurrency:
+  group: drift
+  cancel-in-progress: false
+
+jobs:
+  drift:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: drift
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Install OpenTofu
+        run: scripts/install-tools.sh
+      - name: Redirect and zone settings
+        env:
+          TF_IN_AUTOMATION: 1
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DRIFT_TOKEN }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_STATE_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_STATE_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL_S3: ${{ secrets.R2_STATE_ENDPOINT }}
+        run: |
+          .tools/bin/tofu -chdir=infra init -input=false
+          # The plan would show a rule added by hand, so it stays out of the public log.
+          # No lock: the token cannot write one.
+          status=0
+          .tools/bin/tofu -chdir=infra plan -input=false -lock=false -detailed-exitcode > /dev/null || status=$?
+          case $status in
+            0) echo "The redirect and zone settings are as infra/ says." ;;
+            2)
+              echo "::error::The redirect or zone settings differ from infra/: run a plan locally to see how (infra/README.md)"
+              exit 1
+              ;;
+            *) exit "$status" ;;
+          esac
+      - name: Worker and site
+        if: ${{ !cancelled() }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DRIFT_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/check-live.mjs
