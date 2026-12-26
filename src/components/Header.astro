@@ -111,9 +111,7 @@ const { pathname } = Astro.url;
         viewBox="0 0 16 16"
         aria-hidden="true"
       >
-        <path
-          d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"
-        ></path>
+        <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"></path>
       </svg>
     </button>
 
@@ -142,7 +140,8 @@ const { pathname } = Astro.url;
           class="btn-close btn-close-white"
           data-bs-dismiss="offcanvas"
           aria-label="Close"
-          data-bs-target="#bdNavbar"></button>
+          data-bs-target="#bdNavbar"
+        ></button>
       </div>
 
       <div class="offcanvas-body p-4 pt-0 p-lg-0">
@@ -153,24 +152,30 @@ const { pathname } = Astro.url;
               href="/"
               data-text="Home"
               class={`nav-link py-2 px-0 px-lg-2${pathname === '/' ? ' active' : ''}`}
-              aria-current={pathname === '/' ? 'page' : undefined}>Home</a
+              aria-current={pathname === '/' ? 'page' : undefined}
             >
+              Home
+            </a>
           </li>
           <li class="nav-item col-6 col-lg-auto">
             <a
               href="/creations"
               data-text="Creations"
               class={`nav-link py-2 px-0 px-lg-2${pathname.startsWith('/creations') ? ' active' : ''}`}
-              aria-current={pathname.startsWith('/creations') ? 'page' : undefined}>Creations</a
+              aria-current={pathname.startsWith('/creations') ? 'page' : undefined}
             >
+              Creations
+            </a>
           </li>
           <li class="nav-item col-6 col-lg-auto">
             <a
               href="/about"
               data-text="About"
               class={`nav-link py-2 px-0 px-lg-2${pathname.startsWith('/about') ? ' active' : ''}`}
-              aria-current={pathname.startsWith('/about') ? 'page' : undefined}>About</a
+              aria-current={pathname.startsWith('/about') ? 'page' : undefined}
             >
+              About
+            </a>
           </li>
         </ul>
       </div>
