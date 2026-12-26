@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy",
     "lint": "npm run lint:code && npm run lint:format && npm run lint:types && npm run lint:shell && npm run lint:workflows",
     "lint:code": "eslint .",
     "lint:format": "prettier --check .",
@@ -33,7 +34,8 @@
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.1"
+    "typescript-eslint": "^8.72.1",
+    "wrangler": "^4.153.0"
   },
   "lint-staged": {
     "*.{astro,js,ts,mjs,cjs}": [
@@ -44,7 +46,7 @@
       "prettier --write",
       "eslint --fix"
     ],
-    "*.{json,html,md,mdx,yml,yaml}": [
+    "*.{json,jsonc,html,md,mdx,yml,yaml}": [
       "prettier --write"
     ],
     "*.sh": [

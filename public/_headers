@@ -1,0 +1,8 @@
+# Response headers for every asset the Worker serves (wrangler.jsonc). HSTS is set
+# here rather than zone-wide, so it covers the site's hostnames only.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: frame-ancestors 'none'

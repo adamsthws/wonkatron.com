@@ -71,7 +71,8 @@
     "HISTFILE": "/command-history/.shell_history",
     "CLAUDE_CONFIG_DIR": "/claude-data",
     "CLAUDE_SYSTEM_PROMPT": "You are currently working from inside the devcontainer. Use British English spelling throughout. Use the latest stable lts version of any dependency/tool/framework/runtime/image. Make suggestions in line with professional best practices for a production ready setup. Comment code in a very concise manner, avoiding obvious comments. When suggesting tools or dependencies, prefer widely used and well supported options with active communities.",
-    "ASTRO_TELEMETRY_DISABLED": "1"
+    "ASTRO_TELEMETRY_DISABLED": "1",
+    "WRANGLER_SEND_METRICS": "false"
   },
   "initializeCommand": "bash .devcontainer/pre-create.sh",
   "postCreateCommand": "bash .devcontainer/post-create.sh",

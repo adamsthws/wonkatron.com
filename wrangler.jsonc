@@ -1,0 +1,18 @@
+// The site, deployed as a Worker serving static assets (npm run deploy).
+// Redirects in front of it are in infra/ (OpenTofu).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "wonkatron-com",
+  "compatibility_date": "2026-10-20",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+  },
+  "routes": [
+    { "pattern": "wonkatron.com", "custom_domain": true },
+    { "pattern": "www.wonkatron.com", "custom_domain": true },
+  ],
+  // Served only on its own domains: no *.workers.dev or preview URLs.
+  "workers_dev": false,
+  "preview_urls": false,
+}
