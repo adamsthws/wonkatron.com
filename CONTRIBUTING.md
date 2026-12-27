@@ -61,6 +61,8 @@ The history should read as a list of features and fixes, each whole.
   `scripts/install-tools.sh`** with their checksums. The tools-update workflow opens a
   pull request when one has a new release, and OpenTofu's must be signed with its key
   (`scripts/opentofu.asc`). The hooks and CI use the same copies.
+- **`overrides` in `package.json`** hold fixed versions of packages whose parent has not
+  taken them yet. Remove each once `npm audit` is clean without it.
 - **CI stays fast**: Linux runners only.
 - **A push to `main` deploys**: the deploy workflow runs the checks, then OpenTofu,
   then Wrangler ([infra/README.md](infra/README.md)).
