@@ -6,8 +6,8 @@ set -euo pipefail
 
 GITLEAKS_VERSION=8.30.1
 ACTIONLINT_VERSION=1.7.12
-ZIZMOR_VERSION=1.31.1
-TOFU_VERSION=1.13.2
+ZIZMOR_VERSION=1.33.1
+TOFU_VERSION=1.13.13
 
 root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 bin=${1:-$root/.tools/bin}
@@ -18,15 +18,15 @@ case "$(uname -m)" in
     gitleaks_arch=x64 actionlint_arch=amd64 zizmor_arch=x86_64 tofu_arch=amd64
     gitleaks_sha=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
     actionlint_sha=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
-    zizmor_sha=d185f726bdaf92df78273217dfdd24ebcd6b0ef48cf3ce776ff5762b6e138c99
-    tofu_sha=ac05d9952662c7db28dd57e93f0a68018837bfdf9342384ec0987977c16a9645
+    zizmor_sha=3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43
+    tofu_sha=a3abfbe70027d0fe860b3c47d8fb4cdc7c306a74cc7ffaf1761cd7a99234088f
     ;;
   aarch64 | arm64)
     gitleaks_arch=arm64 actionlint_arch=arm64 zizmor_arch=aarch64 tofu_arch=arm64
     gitleaks_sha=e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
     actionlint_sha=325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6
-    zizmor_sha=37eebbd5762a44f262d94875431b14a6d2402991e90a685113ea97b8b41be833
-    tofu_sha=88e2d9e3f94f97b76ab2faf55ade87578f56aed19c5e45fa139d70e994366d1f
+    zizmor_sha=aa487c792a7cbbe86e4f8dccd3b66de33b3b51813c090aaa0842d7ea08a3fc35
+    tofu_sha=379df860e3b0961bb78d25762a6ef2b670a461cf40df4da9684221b4d9625a8e
     ;;
   *)
     echo "install-tools: unsupported architecture $(uname -m)" >&2
